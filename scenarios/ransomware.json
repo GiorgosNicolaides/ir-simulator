@@ -1,0 +1,148 @@
+{
+  "id": "ransomware",
+  "title": "Ransomware Incident Response",
+  "description": "Encrypted files appear across multiple systems. Work through isolation, scoping, attribution, recovery, and hardening.",
+  "mitre_techniques": ["T1486", "T1490", "T1083", "T1489", "T1567"],
+  "stages": [
+    {
+      "id": "initial_detection",
+      "title": "Initial Detection",
+      "description": "Employees report files they cannot open, and a ransom note appears on several machines. What is your first action?",
+      "options": [
+        {
+          "id": "isolate_affected",
+          "text": "Isolate the affected systems from the network",
+          "score": 10,
+          "feedback": "Isolating affected systems contains the encryption while keeping unaffected systems online.",
+          "next_stage": "scope_assessment"
+        },
+        {
+          "id": "shutdown_all",
+          "text": "Shut down all systems organization-wide",
+          "score": 5,
+          "feedback": "A full shutdown stops the spread but causes a complete outage and may destroy volatile evidence.",
+          "next_stage": "scope_assessment"
+        },
+        {
+          "id": "continue_working",
+          "text": "Let users continue working while you investigate",
+          "score": -10,
+          "feedback": "Continuing operations allows the ransomware to encrypt more systems.",
+          "next_stage": "scope_assessment"
+        }
+      ]
+    },
+    {
+      "id": "scope_assessment",
+      "title": "Scope Assessment",
+      "description": "You need to determine the blast radius and your recovery options. How do you proceed?",
+      "options": [
+        {
+          "id": "check_backups",
+          "text": "Check backup integrity and availability first",
+          "score": 10,
+          "feedback": "Verifying backups early confirms whether clean recovery is possible.",
+          "next_stage": "threat_actor_id"
+        },
+        {
+          "id": "pay_ransom",
+          "text": "Pay the ransom immediately",
+          "score": -10,
+          "feedback": "Paying funds criminals, offers no guarantee of recovery, and may violate regulations.",
+          "next_stage": "threat_actor_id"
+        },
+        {
+          "id": "restore_unchecked",
+          "text": "Restore from backup without checking integrity",
+          "score": -5,
+          "feedback": "Restoring unverified backups risks reintroducing infected or corrupted data.",
+          "next_stage": "threat_actor_id"
+        }
+      ]
+    },
+    {
+      "id": "threat_actor_id",
+      "title": "Threat Actor Identification",
+      "description": "Identifying the ransomware variant guides your response. What do you do?",
+      "options": [
+        {
+          "id": "sandbox_analysis",
+          "text": "Analyze a sample in an isolated sandbox",
+          "score": 10,
+          "feedback": "Sandbox analysis safely identifies the variant, behavior, and possible decryptors.",
+          "next_stage": "recovery_decision"
+        },
+        {
+          "id": "google_note",
+          "text": "Search the web for the ransom note text",
+          "score": 2,
+          "feedback": "Open-source research can help identify the family but is no substitute for technical analysis.",
+          "next_stage": "recovery_decision"
+        },
+        {
+          "id": "ignore_restore",
+          "text": "Ignore attribution and restore immediately",
+          "score": -3,
+          "feedback": "Skipping identification risks missing persistence mechanisms and reinfection.",
+          "next_stage": "recovery_decision"
+        }
+      ]
+    },
+    {
+      "id": "recovery_decision",
+      "title": "Recovery Decision",
+      "description": "It is time to choose a recovery path. Which do you select?",
+      "options": [
+        {
+          "id": "restore_clean_backup",
+          "text": "Restore from a verified clean backup",
+          "score": 10,
+          "feedback": "Restoring verified clean backups is the safest and most reliable recovery path.",
+          "next_stage": "post_incident"
+        },
+        {
+          "id": "negotiate",
+          "text": "Negotiate with the attacker",
+          "score": -5,
+          "feedback": "Negotiation prolongs the incident and provides no assurance of safe recovery.",
+          "next_stage": "post_incident"
+        },
+        {
+          "id": "rebuild_scratch",
+          "text": "Rebuild affected systems from scratch",
+          "score": 7,
+          "feedback": "Rebuilding is safe but costly and slow when good backups exist.",
+          "next_stage": "post_incident"
+        }
+      ]
+    },
+    {
+      "id": "post_incident",
+      "title": "Post-Incident",
+      "description": "Systems are restored and operations are recovering. What is your final step?",
+      "options": [
+        {
+          "id": "root_cause_analysis",
+          "text": "Conduct a full root cause analysis and harden defenses",
+          "score": 10,
+          "feedback": "Root cause analysis closes the gap that allowed the intrusion and prevents recurrence.",
+          "next_stage": null
+        },
+        {
+          "id": "update_av",
+          "text": "Update antivirus signatures only",
+          "score": 2,
+          "feedback": "Updating signatures is reactive and does not address the underlying entry point.",
+          "next_stage": null
+        },
+        {
+          "id": "no_changes",
+          "text": "Make no changes and close the incident",
+          "score": -5,
+          "feedback": "Making no changes leaves the organization vulnerable to a repeat attack.",
+          "next_stage": null
+        }
+      ]
+    }
+  ]
+}
